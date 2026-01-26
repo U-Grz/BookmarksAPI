@@ -15,5 +15,6 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           script: |
             cd /var/www/bookmarks-api/bookmarks-api
+            cd /var/www/BookmarksAPI
             git pull origin main
             sudo systemctl restart bookmarks-api
