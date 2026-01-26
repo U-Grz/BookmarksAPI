@@ -1,5 +1,5 @@
 class BookmarksController < ApplicationController
-	before_action: :set_bookmark, only: [:show, :update, :destroy ]
+	before_action :set_bookmark, only: [:show, :update, :destroy ]
 
 	def index
 		@bookmarks = Bookmark.recent
@@ -14,7 +14,7 @@ class BookmarksController < ApplicationController
 		@bookmark = Bookmark.new(bookmark_params)
 
 		if @bookmark.save
-			render json: bookmark, status: :created, location: @bookmark
+			render json: @bookmark, status: :created, location: @bookmark
 		else
 			render json: { errors: @bookmark.errors.full_messages }, status: :unprocessable_entity
 		end
