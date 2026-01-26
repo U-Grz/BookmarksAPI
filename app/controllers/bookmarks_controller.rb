@@ -7,7 +7,7 @@ class BookmarksController < ApplicationController
 	end
 
 	def show
-		render jsonL: @bookmark
+		render json: @bookmark
 	end
 
 	def create
@@ -22,7 +22,7 @@ class BookmarksController < ApplicationController
 
 	def update
 		if @bookmark.update(bookmark_params)
-			render Json: @bookmark
+			render json: @bookmark
 		else
 			render json: { errors: @bookmark.errors.full_messages }, status: :unprocessable_entity
 		end
