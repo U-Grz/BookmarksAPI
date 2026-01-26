@@ -13,7 +13,7 @@ jobs:
           host: ${{ secrets.HOST }}
           username: root
           key: ${{ secrets.SSH_KEY }}
-          script:
+          script: |
             cd /var/www/BookmarksAPI
             git pull origin main
             sudo systemctl restart bookmarks-api
