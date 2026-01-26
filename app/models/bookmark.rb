@@ -5,9 +5,6 @@ class Bookmark < ApplicationRecord
 
 	before_save :normalize_url
 
-	scope :recent, -> { order(created_at: :desc) }
-	scope :alphabetical, { order(title: :asc) }
-
 	def normalize_url
 		self.url = url.strip
 		self.url = "https://#{url}" unless url.match?(/\Ahttps?:\/\//)
